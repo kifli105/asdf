@@ -206,6 +206,9 @@ class DatabaseSeeder extends Seeder
                 'terkemas_porsi_kecil' => 70,
                 'titik_antar' => 'Gerbang Utama SDN 1 Ujung Lare, Parepare',
                 'estimasi_waktu_tempuh_menit' => 10,
+                'latitude' => -4.0066000,
+                'longitude' => 119.6332000,
+                'gmaps_url' => 'https://www.google.com/maps/search/?api=1&query=-4.0066,119.6332',
             ]
         );
 
@@ -219,8 +222,11 @@ class DatabaseSeeder extends Seeder
                 'porsi_terkemas' => 220,
                 'terkemas_porsi_besar' => 140,
                 'terkemas_porsi_kecil' => 80,
-                'titik_antar' => 'Halaman SDN 4 Kota Parepare',
+                'titik_antar' => 'Jl. Mesjid Raya No. 2, Ujung Sabbang, Kota Parepare',
                 'estimasi_waktu_tempuh_menit' => 15,
+                'latitude' => -4.0095000,
+                'longitude' => 119.6225000,
+                'gmaps_url' => 'https://www.google.com/maps/search/?api=1&query=-4.0095,119.6225',
             ]
         );
 
@@ -234,8 +240,11 @@ class DatabaseSeeder extends Seeder
                 'porsi_terkemas' => 250,
                 'terkemas_porsi_besar' => 250,
                 'terkemas_porsi_kecil' => 0,
-                'titik_antar' => 'Lobby Utama SMPN 2 Parepare',
+                'titik_antar' => 'Jl. Lahalede No. 84, Ujung Lare, Kota Parepare',
                 'estimasi_waktu_tempuh_menit' => 20,
+                'latitude' => -4.0055500,
+                'longitude' => 119.6304500,
+                'gmaps_url' => 'https://www.google.com/maps/search/?api=1&query=-4.00555,119.63045',
             ]
         );
 
@@ -249,8 +258,11 @@ class DatabaseSeeder extends Seeder
                 'porsi_terkemas' => 90,
                 'terkemas_porsi_besar' => 0,
                 'terkemas_porsi_kecil' => 90,
-                'titik_antar' => 'Halaman PAUD Melati, Kel. Ujung Lare',
+                'titik_antar' => 'Kel. Ujung Lare, Kec. Soreang, Kota Parepare',
                 'estimasi_waktu_tempuh_menit' => 12,
+                'latitude' => -4.0089000,
+                'longitude' => 119.6318000,
+                'gmaps_url' => 'https://www.google.com/maps/search/?api=1&query=-4.0089,119.6318',
             ]
         );
 

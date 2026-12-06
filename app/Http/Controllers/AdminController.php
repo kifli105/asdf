@@ -408,6 +408,9 @@ class AdminController extends Controller
             'terkemas_porsi_kecil' => 'nullable|integer|min:0',
             'titik_antar' => 'required|string',
             'estimasi_waktu_tempuh_menit' => 'required|integer|min:1',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'gmaps_url' => 'nullable|url|max:500',
         ]);
 
         if ($request->filled('penerima_porsi_besar') || $request->filled('penerima_porsi_kecil')) {
@@ -441,6 +444,9 @@ class AdminController extends Controller
             'terkemas_porsi_kecil' => $kKecil,
             'titik_antar' => $validated['titik_antar'],
             'estimasi_waktu_tempuh_menit' => $validated['estimasi_waktu_tempuh_menit'],
+            'latitude' => $validated['latitude'] ?? null,
+            'longitude' => $validated['longitude'] ?? null,
+            'gmaps_url' => $validated['gmaps_url'] ?? null,
         ];
 
         $kelompok = KelompokPenerima::create($payload);
@@ -462,6 +468,9 @@ class AdminController extends Controller
             'terkemas_porsi_kecil' => 'nullable|integer|min:0',
             'titik_antar' => 'required|string',
             'estimasi_waktu_tempuh_menit' => 'required|integer|min:1',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
+            'gmaps_url' => 'nullable|url|max:500',
         ]);
 
         if ($request->filled('penerima_porsi_besar') || $request->filled('penerima_porsi_kecil')) {
@@ -495,6 +504,9 @@ class AdminController extends Controller
             'terkemas_porsi_kecil' => $kKecil,
             'titik_antar' => $validated['titik_antar'],
             'estimasi_waktu_tempuh_menit' => $validated['estimasi_waktu_tempuh_menit'],
+            'latitude' => $validated['latitude'] ?? null,
+            'longitude' => $validated['longitude'] ?? null,
+            'gmaps_url' => $validated['gmaps_url'] ?? null,
         ];
 
         $old = $kelompok->toArray();

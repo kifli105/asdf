@@ -105,6 +105,10 @@
                                 <td class="py-3.5 px-4 font-semibold text-white">
                                     {{ $kp->nama_kelompok }}
                                     <div class="text-[11px] text-slate-400 font-normal">{{ $kp->titik_antar }}</div>
+                                    <a href="{{ $kp->gmapsUrl() }}" target="_blank" rel="noopener noreferrer"
+                                       class="inline-flex items-center gap-1 text-[10px] font-semibold text-blue-300 hover:text-blue-200 underline mt-0.5">
+                                        Buka di Google Maps &rarr;
+                                    </a>
                                 </td>
                                 <td class="py-3.5 px-4">{{ $kp->kategori }}</td>
                                 <td class="py-3.5 px-4">
@@ -192,6 +196,24 @@
                        class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
             </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Latitude (Opsional)</label>
+                    <input type="number" step="0.0000001" name="latitude" id="input-latitude" value="{{ old('latitude') }}" placeholder="-4.0066000"
+                           class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Longitude (Opsional)</label>
+                    <input type="number" step="0.0000001" name="longitude" id="input-longitude" value="{{ old('longitude') }}" placeholder="119.6332000"
+                           class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Link Google Maps (Opsional)</label>
+                    <input type="url" name="gmaps_url" id="input-gmaps-url" value="{{ old('gmaps_url') }}" placeholder="https://maps.google.com/..."
+                           class="w-full px-3.5 py-2.5 bg-[#192748] border border-[#2a3d69] rounded-xl text-xs text-white focus:outline-none focus:border-blue-400">
+                </div>
+            </div>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-300 mb-1.5">Penerima Porsi Besar *</label>
@@ -269,6 +291,9 @@
         document.getElementById('input-terkemas-besar').value = item.terkemas_porsi_besar ?? item.porsi_terkemas ?? 0;
         document.getElementById('input-terkemas-kecil').value = item.terkemas_porsi_kecil ?? 0;
         document.getElementById('input-estimasi').value = item.estimasi_waktu_tempuh_menit;
+        document.getElementById('input-latitude').value = item.latitude ?? '';
+        document.getElementById('input-longitude').value = item.longitude ?? '';
+        document.getElementById('input-gmaps-url').value = item.gmaps_url ?? '';
 
         document.getElementById('kelompok-form').action = '/admin/penerima-porsi/' + item.id + '/update';
     }

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Menu;
 use App\Models\AlurOperasional;
 use App\Models\JadwalProduksi;
+use App\Models\KelompokPenerima;
 use Carbon\Carbon;
 
 class PublicController extends Controller
@@ -26,19 +27,26 @@ class PublicController extends Controller
             $menu = $publishedMenus->first();
         }
 
-        $alurs = [];
-        $jadwals = [];
+        $alurs = collect();
+        $jadwals = collect();
+        $kelompokList = KelompokPenerima::orderBy('id')->get();
         $hasilGizi = null;
         $hasilGiziKecil = null;
 
         if ($menu) {
-            $alurs = AlurOperasional::where('menu_id', $menu->id)->get()->keyBy('tahap');
-            $jadwals = JadwalProduksi::where('menu_id', $menu->id)->orderBy('waktu_mulai_rencana')->get();
+            $alurs = AlurOperasional::with('pengantaranTitiks.kelompokPenerima')
+                ->where('menu_id', $menu->id)
+                ->get()
+                ->keyBy('tahap');
+            $jadwals = JadwalProduksi::with('kelompokPenerima')
+                ->where('menu_id', $menu->id)
+                ->orderBy('waktu_mulai_rencana')
+                ->get();
             $hasilGizi = $menu->hitungGiziPerSajian('besar');
             $hasilGiziKecil = $menu->hitungGiziPerSajian('kecil');
         }
 
-        return view('public.index', compact('menu', 'publishedMenus', 'alurs', 'jadwals', 'hasilGizi', 'hasilGiziKecil'));
+        return view('public.index', compact('menu', 'publishedMenus', 'alurs', 'jadwals', 'kelompokList', 'hasilGizi', 'hasilGiziKecil'));
     }
 
     public function alurOperasional(Request $request)
