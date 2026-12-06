@@ -312,11 +312,14 @@ class MbgNutriViewTest extends TestCase
      */
     public function test_portal_publik_dinamis_dan_validasi_qr_ketat(): void
     {
-        $menu = \App\Models\Menu::where('status', 'terpublikasi')->firstOrFail();
+        $menu = \App\Models\Menu::where('status', 'terpublikasi')
+            ->orderByDesc('tanggal_penyajian')
+            ->orderByDesc('id')
+            ->firstOrFail();
 
         $publicRes = $this->get(route('public.index'));
         $publicRes->assertStatus(200);
-        $publicRes->assertSee('Paket Nasi Ayam Semur & Tempe');
+        $publicRes->assertSee($menu->nama_menu);
         $publicRes->assertSee('data:image/svg+xml;base64,', false);
 
         $invalidQr = $this->get(route('public.scan.qr', ['token' => 'token-palsu-abc']));

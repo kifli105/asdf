@@ -15,7 +15,7 @@
 <body class="min-h-screen flex flex-col justify-between antialiased bg-[#F7F6F2] text-[#000000]">
     <!-- Floating Navbar -->
     <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
-        <div class="max-w-6xl mx-auto bg-[#FFFFFF]/95 backdrop-blur-md border border-[#164863]/10 rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap shadow-[0_10px_30px_-12px_rgba(22,72,99,0.12)]">
+        <div class="max-w-6xl mx-auto bg-[#FFFFFF]/95 backdrop-blur-md border border-[#164863]/10 rounded-2xl sm:rounded-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap shadow-[0_10px_30px_-12px_rgba(22,72,99,0.12)]">
             <div class="flex items-center gap-3 min-w-0">
                 <a href="{{ route('public.index') }}" class="w-10 h-10 rounded-2xl bg-[#5027EF] p-1.5 flex items-center justify-center shrink-0 shadow-md shadow-[#5027EF]/30">
                     <img src="{{ asset('images/logo-mbg.png') }}" alt="Logo Badan Gizi Nasional" class="w-full h-full object-contain">

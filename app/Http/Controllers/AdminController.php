@@ -36,7 +36,7 @@ class AdminController extends Controller
         $kelompokList = KelompokPenerima::all();
         $penerimaBatch1 = $kelompokList->sum('jumlah_penerima');
         $porsiTerkemasBatch1 = $kelompokList->sum('porsi_terkemas');
-        $totalPenerimaDapur = max(2911, $penerimaBatch1); // Kapasitas cakupan SPPG Ujung Lare
+        $totalPenerimaDapur = $penerimaBatch1; // Total penerima manfaat SPPG Ujung Lare
 
         $activeMenu = Menu::with(['menuBahans.bahanBaku', 'kelompokPenerima'])
             ->whereDate('tanggal_penyajian', $today)
